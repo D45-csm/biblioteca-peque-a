@@ -11,6 +11,7 @@
       </div>
       <div class="drawer-body">
         <ul class="navbar-nav">
+          {% if user.is_authenticated %}
           <li class="nav-item">
             <a class="nav-link active" aria-current="page" href="{% url 'lista de libros' %}">gestion libros</a>
           </li>
@@ -18,7 +19,22 @@
             <a class="nav-link" href="{% url 'lista de autores' %}">gestion autores</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">prestamos</a>
+            <a class="nav-link" href="{% url 'lista-prestamos' %}">prestamos</a>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'lista de libros' %}">lista de libros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'lista de autores' %}">autores</a>
+          </li>
+          {% endif %}
+          <li class="nav-item">
+            {% if user.is_authenticated %}
+            <p> <a href="{% url 'perfil' user.id %}"> hola, {{user.username}}</a>  </p>
+            {% else %}
+            <a class="nav-link" href="{% url 'login' %}">iniciar sesion</a>
+            {% endif %}
           </li>
         </ul>
       </div>
