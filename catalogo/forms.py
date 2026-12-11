@@ -1,5 +1,5 @@
 from django import forms
-from .models import Libro, Autor
+from .models import Libro, Autor, Prestamo
 
 class LibrosForm(forms.ModelForm):
     class Meta:
@@ -20,4 +20,13 @@ class AutoresForm(forms.ModelForm):
         widgets = {
             'nombre': forms.TextInput(attrs= { 'class' : 'form-control' , }),
             'pais': forms.TextInput(attrs= { 'class' : 'form-control' , }),
+        }
+
+class PrestamoForm( forms.ModelForm ):
+    class Meta:
+        model= Prestamo
+        fields = ['nombre_solicitante', 'libro']
+
+        labels = {
+            'nombre_solicitante' : 'nombre del usuario'
         }
