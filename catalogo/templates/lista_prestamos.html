@@ -1,0 +1,36 @@
+{% extends 'base_biblioteca.html' %}
+
+{% block contenido %} 
+    <form  action="{% url 'lista-prestamos' %}" role="search"  method="get">
+        <input name="q" type="search" value="{{ request.GET.q | default:'' }}">
+        <button type="submit">buscar</button>
+    </form>
+
+     <a href="{% url 'crear-prestamo' %}">crear nuevo prestamo</a>
+        <table class="table">
+            <thead>
+                <tr>
+                <th scope="col">Usuario</th>
+                <th scope="col">Libro</th>
+                <th scope="col">fecha del prestamo</th>
+                <th scope="col"></th>
+                <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for prestamo in prestamos %}
+                    <tr>
+                        <td>{{prestamo.nombre_solicitante}}</td>
+                        <td>{{prestamo.libro}}</td>
+                        <td>{{prestamo.fecha_prestamo}}</td>
+                        <td><a href="{% url 'detalle-prestamo' prestamo.id %}">ver</a></td>
+                        <td><a href="{% url 'editar-prestamo' prestamo.id %}">editar</a></td>
+                    </tr>
+                    {% empty %}
+                    <h3>no hay registros aun</h3>
+                {% endfor %}
+            </tbody>
+        </table>
+
+{% endblock %}

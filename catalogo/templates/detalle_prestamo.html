@@ -1,0 +1,18 @@
+{% extends 'base_biblioteca.html' %}
+{% load static %}
+{% block css_extra %} <link rel="stylesheet" href="{% static 'css/detalle_libro.css' %}"> {% endblock css_extra %}
+{% block contenido %} 
+    <div class="detalle-libro">
+        <div class="detalles">
+            <h4> Solicitante: {{prestamo.nombre_solicitante}}</h4>
+            <p> <b>Libro prestado: </b> {{prestamo.libro}}</p>
+            <p> <b>fecha del prestamo: </b> {{prestamo.fecha_prestamo}}</p>
+            <a href="{% url 'lista-prestamos' %}" class="btn-solid theme-primary">ver lista de prestamos</a>
+           
+            <form action= '{% url 'eliminar-prestamo' prestamo.id %}' method="POST">
+                {% csrf_token %}
+                <button type="submit" >eliminar libro</button>
+            </form>
+        </div>
+    </div>
+{% endblock contenido %}

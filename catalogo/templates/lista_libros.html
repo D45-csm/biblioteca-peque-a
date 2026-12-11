@@ -1,8 +1,13 @@
 {% extends 'base_biblioteca.html' %}
 
     {% block contenido %} 
-
+        <form action="{% url 'lista de libros' %}" role="search" method="get"  >
+            <input name="q" type="search" value="{{ request.GET.q | default:'' }}">
+            <button type="submit"> Buscar</button>
+        </form>
+        {% if user.is_authenticated %}
         <a href="{% url 'crear-libro' %}">crear nuevo libro</a>
+        {% endif %}
         <table class="table">
             <thead>
                 <tr>
@@ -31,7 +36,9 @@
                             {% endif %}
                         </td>
                         <td><a href="{% url 'detalle_libro' libro.id %}">ver</a></td>
+                        {% if user.is_authenticated %}
                         <td><a href="{% url 'editar-libro' libro.id %}">editar</a></td>
+                        {% endif %}
                     </tr>
                     {% empty %}
                     <h3>no hay registros aun</h3>
