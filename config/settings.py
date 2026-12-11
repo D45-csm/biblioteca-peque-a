@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'catalogo',
+    'usuarios',
 ]
 
 MIDDLEWARE = [
@@ -130,3 +131,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+LOGIN_URL= 'login' #dirije al usuario si quiere entrar a una vista protegida
+LOGIN_REDIRECT_URL = 'inicio' # url para redirijir al usuario luego de iniciar sesion
+LOGOUT_REDIRECT_URL = 'login' # url para redirijir al usuario luego de cerrar sesion
+AUTH_USER_MODEL= 'usuarios.Usuario'
