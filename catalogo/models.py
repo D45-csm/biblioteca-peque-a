@@ -27,7 +27,7 @@ class Libro (models.Model):
     titulo= models.CharField(max_length=30,)
     resumen= models.CharField(max_length=300 , verbose_name="resumen del libro")
     año= models.DateField(verbose_name="fecha del libro")
-    portada= models.ImageField(upload_to="catalogo/", null=True, blank=True)
+    portada= models.ImageField( default= 'media/catalogo/image-not-found.webp', upload_to="catalogo/", null=True, blank=True)
     disponible= models.BooleanField( default=True)
     autor= models.ForeignKey(Autor, on_delete=models.CASCADE ,null=False, blank=False)
     categoria= models.ForeignKey(Categoria, on_delete=models.CASCADE ,null=False, blank=False)
